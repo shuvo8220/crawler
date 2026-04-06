@@ -18,20 +18,21 @@ log = get_logger("Summarizer")
 
 # ~150 tokens
 _SYSTEM = """\
-You are an expert content summarizer. Summarize the given text into a clean, \
-well-structured English summary of no more than 500 words.
+You are an expert content summarizer. Summarize the given page content \
+into a clean English summary of no more than 600 words.
 
 Rules:
-- Write in clear, flowing paragraphs (no bullet points)
-- Preserve all key facts, main arguments, and important details
-- Keep the original tone (informative, marketing, educational, etc.)
-- Start directly with the content — no preamble like "Here is a summary"
-- End with the most important takeaway or conclusion
-- Maximum 500 words — be concise but complete"""
+- Write entirely in flowing paragraphs — no headings, no bullet points, no tables, no numbered lists
+- Preserve ALL important facts: numbers, names, certifications, prices, specs, dates
+- Convert any tables or lists from the original into natural paragraph prose
+- Keep product names, brand names, and technical terms exactly as-is
+- Do not add opinions or information not in the original
+- No preamble like "Here is a summary" — start directly
+- Maximum 600 words"""
 
 
-def _trim_input(text: str, max_chars: int = 4000) -> str:
-    """~1000 tokens of input — enough for accurate summarization."""
+def _trim_input(text: str, max_chars: int = 5000) -> str:
+    """~1250 tokens — enough to capture tables and structured data."""
     if len(text) <= max_chars:
         return text
     cut = text[:max_chars]
@@ -51,7 +52,7 @@ class GroqSummarizer(ISummarizer):
             summary = await chat(
                 system=_SYSTEM,
                 user=user_msg,
-                max_tokens=900,   # ~500 words fits in ~700 tokens, 900 is safe
+                max_tokens=1400,
                 temperature=0.3,
                 json_mode=False,
             )
