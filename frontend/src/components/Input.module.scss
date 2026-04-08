@@ -1,0 +1,37 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.field {
+  @include flex-col;
+  gap: $sp-2;
+  width: 100%;
+}
+
+.label {
+  font-size: $text-sm;
+  font-weight: $weight-medium;
+  color: $gray-700;
+}
+
+.input  { @include input-base; }
+.select { @include input-base; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6b6b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $sp-3 center;
+  padding-right: $sp-8;
+}
+
+.textarea {
+  @include input-base;
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.hasError {
+  border-color: $error !important;
+  &:focus { box-shadow: 0 0 0 3px rgba(185,28,28,0.1) !important; }
+}
+
+.hint  { font-size: $text-xs; color: $gray-400; }
+.error { font-size: $text-xs; color: $error; font-weight: $weight-medium; }

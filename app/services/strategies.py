@@ -21,6 +21,7 @@ SOLID:
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import List, Optional
 
 from playwright.async_api import Page
@@ -259,7 +260,6 @@ class BlogOnlyStrategy(ICrawlStrategy):
 
     @staticmethod
     def _looks_like_post(url: str, html: str) -> bool:
-        import re
         # URL signals
         post_url = re.compile(
             r"/(blog|article|post|news|story|guide|insight|learn)s?/[^/]+/?$",

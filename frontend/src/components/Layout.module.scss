@@ -1,0 +1,163 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.root {
+  display: flex;
+  min-height: 100dvh;
+  background: $gray-50;
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────
+.sidebar {
+  width: $sidebar-width;
+  background: $black;
+  color: $white;
+  @include flex-col;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 200;
+  transition: transform 0.25s ease;
+
+  @include max-md {
+    transform: translateX(-100%);
+    &.open { transform: translateX(0); }
+  }
+}
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 199;
+  @include md { display: none; }
+}
+
+.brand {
+  @include flex-center;
+  gap: $sp-3;
+  padding: $sp-5 $sp-6;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  justify-content: flex-start;
+}
+
+.logo {
+  font-size: $text-xl;
+  color: $white;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: $text-base;
+  font-weight: $weight-bold;
+  letter-spacing: 0.02em;
+  color: $white;
+}
+
+// ── Nav ───────────────────────────────────────────────────────────
+.nav {
+  @include flex-col;
+  padding: $sp-4 $sp-3;
+  gap: $sp-1;
+  flex: 1;
+}
+
+.navItem {
+  @include flex-center;
+  justify-content: flex-start;
+  gap: $sp-3;
+  padding: $sp-3 $sp-3;
+  border-radius: $radius;
+  color: rgba(255,255,255,0.55);
+  font-size: $text-sm;
+  font-weight: $weight-medium;
+  transition: $transition;
+  cursor: pointer;
+
+  &:hover { background: rgba(255,255,255,0.08); color: $white; }
+  &.active { background: rgba(255,255,255,0.12); color: $white; }
+}
+
+.navIcon  { font-size: $text-base; width: 20px; text-align: center; flex-shrink: 0; }
+.navLabel { flex: 1; }
+
+// ── Sidebar footer ────────────────────────────────────────────────
+.sidebarFooter {
+  padding: $sp-4 $sp-3;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.docsLink {
+  @include flex-between;
+  padding: $sp-2 $sp-3;
+  border-radius: $radius;
+  font-size: $text-xs;
+  color: rgba(255,255,255,0.4);
+  transition: $transition;
+  &:hover { color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.06); }
+}
+
+.ext { font-size: $text-xs; }
+
+// ── Main ──────────────────────────────────────────────────────────
+.main {
+  flex: 1;
+  @include flex-col;
+  margin-left: $sidebar-width;
+  min-width: 0;
+
+  @include max-md { margin-left: 0; }
+}
+
+// ── Header ────────────────────────────────────────────────────────
+.header {
+  height: $header-h;
+  @include flex-between;
+  padding: 0 $sp-6;
+  background: $white;
+  border-bottom: 1px solid $gray-200;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  @include max-md { padding: 0 $sp-4; }
+}
+
+.menuBtn {
+  display: none;
+  @include flex-col;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: $sp-2;
+  border-radius: $radius-sm;
+
+  span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: $black;
+    border-radius: 2px;
+    transition: $transition;
+  }
+
+  @include max-md { display: flex; }
+}
+
+.pageTitle {
+  font-size: $text-lg;
+  font-weight: $weight-bold;
+  color: $black;
+
+  @include max-md { font-size: $text-base; }
+}
+
+// ── Content ───────────────────────────────────────────────────────
+.content {
+  flex: 1;
+  padding: $sp-8 $sp-8;
+  max-width: $max-width;
+  width: 100%;
+
+  @include max-md { padding: $sp-5 $sp-4; }
+}

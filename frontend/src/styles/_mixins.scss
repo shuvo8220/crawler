@@ -1,0 +1,94 @@
+@use 'variables' as *;
+
+// ── Responsive ────────────────────────────────────────────────────
+@mixin sm  { @media (min-width: #{$bp-sm})  { @content; } }
+@mixin md  { @media (min-width: #{$bp-md})  { @content; } }
+@mixin lg  { @media (min-width: #{$bp-lg})  { @content; } }
+@mixin xl  { @media (min-width: #{$bp-xl})  { @content; } }
+@mixin max-md { @media (max-width: #{$bp-md - 1px}) { @content; } }
+
+// ── Flex helpers ──────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Card ──────────────────────────────────────────────────────────
+@mixin card {
+  background: $white;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+// ── Input base ────────────────────────────────────────────────────
+@mixin input-base {
+  width: 100%;
+  padding: $sp-3 $sp-4;
+  font-size: $text-sm;
+  font-family: $font-sans;
+  color: $black;
+  background: $white;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius;
+  outline: none;
+  transition: $transition;
+
+  &:focus {
+    border-color: $black;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+
+  &::placeholder { color: $gray-400; }
+  &:disabled { background: $gray-50; color: $gray-400; cursor: not-allowed; }
+}
+
+// ── Button base ───────────────────────────────────────────────────
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-2;
+  padding: $sp-3 $sp-5;
+  font-size: $text-sm;
+  font-weight: $weight-medium;
+  font-family: $font-sans;
+  border-radius: $radius;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: $transition;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// ── Truncate ──────────────────────────────────────────────────────
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ── Scrollbar ─────────────────────────────────────────────────────
+@mixin scrollbar {
+  &::-webkit-scrollbar { width: 4px; height: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: $gray-300; border-radius: $radius-full; }
+}

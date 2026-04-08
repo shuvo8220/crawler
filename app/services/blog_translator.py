@@ -1,7 +1,7 @@
 """
 services/blog_translator.py  — EnterpriseCrawler v5.0
 =======================================================
-Bangladesh Market Blog Writer — publish-ready output.
+Blog localizer — Bengali (structured output) + multi-language fallback.
 Uses GROQ_MODEL_BN (gpt-oss-20b) + GROQ_API_KEY_2 if set.
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from app.core.config import settings
 from app.core.interfaces import IBlogTranslator, BlogPost
+from app.core.languages import validate_lang
 from app.core.logger import get_logger
 from app.services.groq_client import chat
 
@@ -67,10 +68,9 @@ _SYSTEM = """\
 def _build_context(bundle: "PromptBundle | None") -> str:
     if not bundle:
         return ""
-    bi = getattr(bundle, "_bilingual", {})
+    bi = bundle.bilingual
     if not bi:
         return ""
-    # Only use word keywords — skip SQA queries (they contain BDT/price refs)
     word = [p["bn"] for p in bi.get("word", [])[:3] if p.get("bn")]
     if not word:
         return ""
@@ -106,10 +106,28 @@ def _has_bengali(s: str) -> bool:
 
 
 class GroqBlogLocalizer(IBlogTranslator):
+    """
+    Translates a BlogPost to the target language.
+    Bengali uses a structured output format (<<<TITLE>>>/<<<BODY>>>).
+    All other languages use the generic multi_translator.
+    """
+
+    def __init__(self, target_lang: str = "bn") -> None:
+        self.target_lang = validate_lang(target_lang)
+
     async def translate_post(
         self,
         post: BlogPost,
         bundle: "PromptBundle | None" = None,
+    ) -> BlogPost:
+        if self.target_lang == "bn":
+            return await self._translate_bn(post, bundle)
+        return await self._translate_generic(post)
+
+    async def _translate_bn(
+        self,
+        post: BlogPost,
+        bundle: "PromptBundle | None",
     ) -> BlogPost:
         ctx = _build_context(bundle)
         user_msg = ""
@@ -120,10 +138,7 @@ class GroqBlogLocalizer(IBlogTranslator):
             f"EXCERPT: {post.card.excerpt[:150]}\n\n"
             f"BODY:\n{_trim_body(post.body_text)}"
         )
-
-        # Use second API key + faster model for localization
         use_second = bool(settings.GROQ_API_KEY_2)
-
         try:
             raw = await chat(
                 system=_SYSTEM,
@@ -134,7 +149,6 @@ class GroqBlogLocalizer(IBlogTranslator):
                 use_second_key=use_second,
                 model=settings.GROQ_MODEL_BN,
             )
-
             data       = _parse_output(raw)
             title_bn   = data.get("title_bn",   "").strip()
             excerpt_bn = data.get("excerpt_bn", "").strip()
@@ -145,12 +159,32 @@ class GroqBlogLocalizer(IBlogTranslator):
             post.body_bn    = body_bn    if _has_bengali(body_bn)    else post.body_text
 
             status = "OK" if _has_bengali(post.body_bn) else "FALLBACK"
-            log.info(f"Localized ({status}) → {post.card.url}")
-
+            log.info(f"Localized BN ({status}) → {post.card.url}")
         except Exception as exc:
-            log.error(f"Localization failed [{post.card.url}]: {exc}")
+            log.error(f"BN localization failed [{post.card.url}]: {exc}")
             post.title_bn   = post.card.title
             post.excerpt_bn = post.card.excerpt
             post.body_bn    = post.body_text
+        return post
 
+    async def _translate_generic(self, post: BlogPost) -> BlogPost:
+        """Translate title, excerpt, and body using multi_translator."""
+        from app.services.multi_translator import translate_content
+        try:
+            full = (
+                f"# {post.card.title}\n\n"
+                f"{post.card.excerpt}\n\n"
+                f"{post.body_text}"
+            )
+            translated = await translate_content(full, self.target_lang, title=post.card.title)
+            # Store in body_bn field (reused for any target lang in storage)
+            post.body_bn    = translated
+            post.title_bn   = post.card.title   # title embedded in body
+            post.excerpt_bn = post.card.excerpt
+            log.info(f"Translated [{self.target_lang}] → {post.card.url}")
+        except Exception as exc:
+            log.error(f"Translation [{self.target_lang}] failed [{post.card.url}]: {exc}")
+            post.body_bn    = post.body_text
+            post.title_bn   = post.card.title
+            post.excerpt_bn = post.card.excerpt
         return post

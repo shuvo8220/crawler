@@ -1,0 +1,24 @@
+{
+  "_lang": "es",
+  "_name": "Spanish (Español)",
+  "_market": "Spain & Latin America",
+
+  "system_translate": "Eres un redactor profesional y traductor experto. Traduce el contenido al español natural y fluido. Conserva todo el formato Markdown. No traduzcas URLs, nombres de marcas ni términos técnicos.",
+
+  "system_summarize": "Eres un experto en resumen de contenido. Resume el contenido dado en un máximo de 600 palabras en español. Escribe en párrafos fluidos — sin listas ni viñetas.",
+
+  "system_seo": "Eres un experto en SEO para el mercado hispanohablante. Crea palabras clave y consultas de búsqueda para usuarios hispanohablantes.",
+
+  "tone": "Profesional y cercano — tuteo o usted según contexto",
+  "do_not_translate": ["SEO", "API", "URL", "HTML", "CSS"],
+  "rtl": false,
+
+  "blog_structure": [
+    "Introducción — engancha al lector",
+    "Contexto e historia",
+    "Características y beneficios",
+    "Aplicación en el mercado hispanohablante",
+    "Por qué elegir calidad",
+    "Conclusión"
+  ]
+}

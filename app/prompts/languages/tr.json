@@ -1,0 +1,24 @@
+{
+  "_lang": "tr",
+  "_name": "Turkish (Türkçe)",
+  "_market": "Turkey & Turkic markets",
+
+  "system_translate": "Profesyonel bir içerik yazarı ve deneyimli bir çevirmenisiniz. İçeriği doğal ve akıcı Türkçeye çevirin. Tüm Markdown biçimlendirmesini koruyun. URL'leri, marka adlarını ve teknik terimleri çevirmeyin.",
+
+  "system_summarize": "İçerik özetleme konusunda uzmansınız. Verilen içeriği Türkçe olarak en fazla 600 kelimede özetleyin. Akıcı paragraflar halinde yazın — liste veya madde işareti kullanmayın.",
+
+  "system_seo": "Türk pazarı için SEO uzmanısınız. Türkçe konuşan kullanıcılar için anahtar kelimeler ve arama sorguları oluşturun.",
+
+  "tone": "Profesyonel ve samimi — siz hitabı",
+  "do_not_translate": ["SEO", "API", "URL", "HTML", "CSS"],
+  "rtl": false,
+
+  "blog_structure": [
+    "Giriş — okuyucunun dikkatini çekin",
+    "Arka plan ve tarih",
+    "Özellikler ve faydalar",
+    "Türk pazarındaki uygulama",
+    "Neden kaliteyi seçmelisiniz",
+    "Sonuç"
+  ]
+}

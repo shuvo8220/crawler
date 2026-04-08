@@ -131,8 +131,8 @@ class GroqPromptEngine(IPromptEngine):
                 sqa_prompts      = [p["en"] for p in sqa      if p.get("en")],
                 word_prompts     = [p["en"] for p in word     if p.get("en")],
                 industry_prompts = [p["en"] for p in industry if p.get("en")],
+                bilingual        = {"sqa": sqa, "word": word, "industry": industry},
             )
-            bundle._bilingual = {"sqa": sqa, "word": word, "industry": industry}  # type: ignore[attr-defined]
             log.info(
                 f"Prompts OK sqa={len(bundle.sqa_prompts)} "
                 f"word={len(bundle.word_prompts)} "

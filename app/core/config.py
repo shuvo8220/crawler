@@ -11,7 +11,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     # ── App ───────────────────────────────────────────────────────────
     APP_NAME: str  = "EnterpriseCrawler"
-    VERSION: str   = "4.0.0"
+    VERSION: str   = "5.0.0"
     CRAWL_DIR: str = "crawled_data"
 
     # ── Browser ───────────────────────────────────────────────────────
@@ -24,9 +24,7 @@ class Settings(BaseSettings):
         "Chrome/120.0.0.0 Safari/537.36"
     )
 
-    # ── GroqCloud LLM ─────────────────────────────────────────────────
-    GROQ_API_KEY: str   = ""
-    GROQ_API_KEY_2: str = ""   # second key for blog_bn (avoids rate limit)
+ # second key for blog_bn (avoids rate limit)
     GROQ_MODEL: str     = "openai/gpt-oss-120b"
     GROQ_MODEL_BN: str  = "openai/gpt-oss-20b"   # faster model for localization
     GROQ_BASE_URL: str  = "https://api.groq.com/openai/v1"
@@ -35,5 +33,16 @@ class Settings(BaseSettings):
         env_file = ".env"
 
 
+
 settings = Settings()
 os.makedirs(settings.CRAWL_DIR, exist_ok=True)
+
+# Warn at startup if no API key is configured
+if not settings.GROQ_API_KEY:
+    import warnings
+    warnings.warn(
+        "GROQ_API_KEY is not set. LLM features (profiling, translation, "
+        "summarization, prompts) will be skipped or use fallbacks.",
+        RuntimeWarning,
+        stacklevel=2,
+    )

@@ -1,0 +1,24 @@
+{
+  "_lang": "en",
+  "_name": "English",
+  "_market": "Global",
+
+  "system_translate": "You are a professional content writer and expert translator. Rewrite or translate the content into clear, natural English. Preserve all Markdown formatting. Do not translate URLs, brand names, or technical terms.",
+
+  "system_summarize": "You are an expert content summarizer. Summarize the given content in no more than 600 words in English. Write in flowing paragraphs — no lists or bullet points.",
+
+  "system_seo": "You are an SEO expert for English-speaking markets. Create keywords and search queries for English-speaking users.",
+
+  "tone": "Professional and approachable",
+  "do_not_translate": [],
+  "rtl": false,
+
+  "blog_structure": [
+    "Introduction — hook the reader",
+    "Background and history",
+    "Features and benefits",
+    "Market application",
+    "Why choose quality",
+    "Conclusion"
+  ]
+}

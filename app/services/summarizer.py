@@ -3,14 +3,12 @@ services/summarizer.py  — EnterpriseCrawler v5.0
 =================================================
 ISummarizer → GroqSummarizer
 
-Summarizes any crawled text into ≤500 words.
+Summarizes any crawled text into ≤600 words.
 Works for any site/niche — blog posts, product pages, articles.
-Uses same Groq model as rest of the pipeline.
 """
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
+from app.core.interfaces import ISummarizer
 from app.core.logger import get_logger
 from app.services.groq_client import chat
 
@@ -38,11 +36,6 @@ def _trim_input(text: str, max_chars: int = 5000) -> str:
     cut = text[:max_chars]
     last_para = cut.rfind("\n\n")
     return cut[:last_para] if last_para > 1000 else cut
-
-
-class ISummarizer(ABC):
-    @abstractmethod
-    async def summarize(self, title: str, text: str) -> str: ...
 
 
 class GroqSummarizer(ISummarizer):

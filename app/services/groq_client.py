@@ -19,29 +19,31 @@ log = get_logger("GroqClient")
 
 _client: httpx.AsyncClient | None = None
 _client_2: httpx.AsyncClient | None = None  # second key for blog_bn
+_client_lock = asyncio.Lock()
+_client_2_lock = asyncio.Lock()
 
 
-def _get_client(use_second_key: bool = False) -> httpx.AsyncClient:
+async def _get_client(use_second_key: bool = False) -> httpx.AsyncClient:
     global _client, _client_2
-    api_key = (settings.GROQ_API_KEY_2 or settings.GROQ_API_KEY) \
-              if use_second_key else settings.GROQ_API_KEY
-
     if use_second_key:
-        if _client_2 is None or _client_2.is_closed:
-            _client_2 = httpx.AsyncClient(
-                timeout=httpx.Timeout(connect=5, read=60, write=10, pool=5),
-                headers={"Content-Type": "application/json",
-                         "Authorization": f"Bearer {api_key}"},
-            )
-        return _client_2
+        async with _client_2_lock:
+            api_key = settings.GROQ_API_KEY_2 or settings.GROQ_API_KEY
+            if _client_2 is None or _client_2.is_closed:
+                _client_2 = httpx.AsyncClient(
+                    timeout=httpx.Timeout(connect=5, read=60, write=10, pool=5),
+                    headers={"Content-Type": "application/json",
+                             "Authorization": f"Bearer {api_key}"},
+                )
+            return _client_2
     else:
-        if _client is None or _client.is_closed:
-            _client = httpx.AsyncClient(
-                timeout=httpx.Timeout(connect=5, read=60, write=10, pool=5),
-                headers={"Content-Type": "application/json",
-                         "Authorization": f"Bearer {api_key}"},
-            )
-        return _client
+        async with _client_lock:
+            if _client is None or _client.is_closed:
+                _client = httpx.AsyncClient(
+                    timeout=httpx.Timeout(connect=5, read=60, write=10, pool=5),
+                    headers={"Content-Type": "application/json",
+                             "Authorization": f"Bearer {settings.GROQ_API_KEY}"},
+                )
+            return _client
 
 
 async def chat(
@@ -71,7 +73,7 @@ async def chat(
 
     for attempt, delay in enumerate(delays + [None], 1):
         try:
-            resp = await _get_client(use_second_key).post(
+            resp = await (await _get_client(use_second_key)).post(
                 f"{settings.GROQ_BASE_URL}/chat/completions",
                 json=payload,
             )

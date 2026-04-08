@@ -1,0 +1,468 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+// ── Page shell ────────────────────────────────────────────────────
+.page {
+  @include flex-col;
+  gap: $sp-4;
+  height: calc(100dvh - #{$header-h});
+  overflow: hidden;
+
+  @include max-md {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.mobileToggle {
+  display: none;
+  @include max-md {
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    padding: $sp-2 $sp-4;
+    font-size: $text-sm;
+    font-weight: $weight-medium;
+    background: $white;
+    border: 1.5px solid $gray-200;
+    border-radius: $radius;
+    cursor: pointer;
+    color: $black;
+    align-self: flex-start;
+  }
+}
+
+// ── Layout: sidebar + main ────────────────────────────────────────
+.layout {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  background: $white;
+  overflow: hidden;
+
+  @include max-md {
+    flex-direction: column;
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+}
+
+// ── Domain sidebar ────────────────────────────────────────────────
+.sidebarWrap {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid $gray-100;
+  overflow-y: auto;
+  @include scrollbar;
+
+  @include max-md {
+    display: none;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid $gray-200;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    background: $white;
+
+    &.sidebarVisible { display: block; }
+  }
+}
+
+.sidebar {
+  @include flex-col;
+  padding: $sp-3 0;
+}
+
+.sidebarHeader {
+  padding: $sp-2 $sp-4 $sp-3;
+  font-size: $text-xs;
+  font-weight: $weight-semi;
+  color: $gray-400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.domainItem {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  padding: $sp-2 $sp-4;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: $transition;
+  border-left: 2px solid transparent;
+
+  &:hover { background: $gray-50; }
+
+  &.domainActive {
+    background: $gray-50;
+    border-left-color: $black;
+  }
+}
+
+.domainInfo { @include flex-col; gap: 2px; flex: 1; min-width: 0; }
+
+.domainName {
+  font-size: $text-xs;
+  font-weight: $weight-medium;
+  color: $black;
+  @include truncate;
+}
+
+.domainStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  font-size: 0.65rem;
+  color: $gray-400;
+}
+
+.domainCount {
+  font-size: $text-xs;
+  font-weight: $weight-semi;
+  color: $gray-400;
+  font-family: $font-mono;
+  flex-shrink: 0;
+}
+
+// ── Main area ─────────────────────────────────────────────────────
+.main {
+  flex: 1;
+  @include flex-col;
+  min-width: 0;
+  overflow: hidden;
+
+  @include max-md { overflow: visible; }
+}
+
+// ── Toolbar ───────────────────────────────────────────────────────
+.toolbar {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $sp-3;
+  padding: $sp-3 $sp-4;
+  border-bottom: 1px solid $gray-100;
+  flex-shrink: 0;
+
+  @include max-md {
+    background: $white;
+    border-radius: $radius-lg;
+    border: 1px solid $gray-200;
+    padding: $sp-3;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  background: $gray-100;
+  border-radius: $radius;
+  padding: 3px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: $sp-1;
+  padding: $sp-2 $sp-3;
+  font-size: $text-xs;
+  font-weight: $weight-medium;
+  border: none;
+  background: transparent;
+  border-radius: calc($radius - 2px);
+  cursor: pointer;
+  color: $gray-500;
+  transition: $transition;
+  white-space: nowrap;
+
+  &:hover { color: $black; }
+  &.tabActive { background: $white; color: $black; box-shadow: $shadow-sm; }
+}
+
+.tabIcon { font-size: $text-xs; }
+
+.tabCount {
+  background: $gray-200;
+  color: $gray-600;
+  font-size: 0.65rem;
+  font-weight: $weight-semi;
+  padding: 1px 5px;
+  border-radius: $radius-full;
+  font-family: $font-mono;
+
+  .tabActive & { background: $black; color: $white; }
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  flex-wrap: wrap;
+}
+
+.resultCount {
+  font-size: $text-xs;
+  color: $gray-400;
+  white-space: nowrap;
+  font-family: $font-mono;
+}
+
+// ── Content split view ────────────────────────────────────────────
+.content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  @include max-md { flex-direction: column; overflow: visible; }
+}
+
+.listPanel {
+  flex: 1;
+  overflow-y: auto;
+  @include scrollbar;
+  min-width: 0;
+
+  @include max-md { overflow: visible; }
+}
+
+.readerPanel {
+  width: 520px;
+  flex-shrink: 0;
+  border-left: 1px solid $gray-100;
+  overflow-y: auto;
+  @include scrollbar;
+  background: $white;
+
+  @include max-md {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid $gray-200;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+// ── State boxes ───────────────────────────────────────────────────
+.stateBox {
+  @include flex-col;
+  @include flex-center;
+  gap: $sp-3;
+  padding: $sp-16 $sp-8;
+  color: $gray-400;
+  font-size: $text-sm;
+  text-align: center;
+}
+
+.emptyIcon  { font-size: 3rem; opacity: 0.15; }
+.emptyTitle { font-weight: $weight-medium; color: $gray-500; }
+.emptyHint  { font-size: $text-xs; color: $gray-300; }
+
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid $gray-200;
+  border-top-color: $black;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// ── Blog card grid ────────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $sp-3;
+  padding: $sp-4;
+
+  @include max-md { grid-template-columns: 1fr; padding: $sp-3; }
+}
+
+// ── Blog card ─────────────────────────────────────────────────────
+.card {
+  @include flex-col;
+  gap: $sp-3;
+  padding: $sp-4;
+  border: 1.5px solid $gray-100;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: $transition;
+  background: $white;
+
+  &:hover {
+    border-color: $gray-300;
+    box-shadow: $shadow-sm;
+  }
+
+  &.cardActive {
+    border-color: $black;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  flex-wrap: wrap;
+}
+
+.cardDomain {
+  font-size: $text-xs;
+  color: $gray-400;
+  margin-left: auto;
+  @include truncate;
+  max-width: 120px;
+}
+
+.cardTitle {
+  font-size: $text-sm;
+  font-weight: $weight-semi;
+  color: $black;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardExcerpt {
+  font-size: $text-xs;
+  color: $gray-500;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  font-size: $text-xs;
+  color: $gray-400;
+  margin-top: auto;
+  padding-top: $sp-2;
+  border-top: 1px solid $gray-100;
+  font-family: $font-mono;
+}
+
+// ── Content reader ────────────────────────────────────────────────
+.reader {
+  @include flex-col;
+  height: 100%;
+}
+
+.readerHeader {
+  @include flex-between;
+  padding: $sp-3 $sp-4;
+  border-bottom: 1px solid $gray-100;
+  flex-shrink: 0;
+  gap: $sp-3;
+  flex-wrap: wrap;
+}
+
+.readerMeta {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  flex-wrap: wrap;
+}
+
+.readerDomain {
+  font-size: $text-xs;
+  color: $gray-400;
+}
+
+.readerActions {
+  display: flex;
+  align-items: center;
+  gap: $sp-1;
+}
+
+.readerBtn {
+  width: 30px; height: 30px;
+  @include flex-center;
+  background: none;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  font-size: $text-sm;
+  color: $gray-500;
+  transition: $transition;
+  text-decoration: none;
+
+  &:hover { background: $gray-50; color: $black; border-color: $gray-300; }
+}
+
+.readerClose {
+  @extend .readerBtn;
+  &:hover { background: $error-bg; color: $error; border-color: $error; }
+}
+
+.readerTitle {
+  padding: $sp-4 $sp-5 $sp-3;
+  border-bottom: 1px solid $gray-100;
+  flex-shrink: 0;
+
+  h2 {
+    font-size: $text-base;
+    font-weight: $weight-bold;
+    color: $black;
+    line-height: 1.4;
+    margin-bottom: $sp-2;
+  }
+}
+
+.readerUrl {
+  font-size: $text-xs;
+  color: $gray-400;
+  @include truncate;
+  display: block;
+  &:hover { color: $black; text-decoration: underline; }
+}
+
+.readerStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-3;
+  padding: $sp-3 $sp-5;
+  border-bottom: 1px solid $gray-100;
+  font-size: $text-xs;
+  color: $gray-500;
+  background: $gray-50;
+  flex-shrink: 0;
+}
+
+.readerBody {
+  flex: 1;
+  overflow-y: auto;
+  @include scrollbar;
+  padding: $sp-5;
+}
+
+.readerLoading {
+  @include flex-center;
+  gap: $sp-3;
+  padding: $sp-10;
+  color: $gray-400;
+  font-size: $text-sm;
+}
+
+.readerContent {
+  font-family: $font-sans;
+  font-size: $text-sm;
+  line-height: 1.8;
+  color: $black;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

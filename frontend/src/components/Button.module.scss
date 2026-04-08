@@ -1,0 +1,50 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.btn {
+  @include btn-base;
+
+  &.primary {
+    background: $black;
+    color: $white;
+    border-color: $black;
+    &:hover:not(:disabled) { background: $gray-800; }
+    &:active:not(:disabled) { background: $gray-900; }
+  }
+
+  &.secondary {
+    background: $white;
+    color: $black;
+    border-color: $gray-200;
+    &:hover:not(:disabled) { background: $gray-50; border-color: $gray-300; }
+  }
+
+  &.ghost {
+    background: transparent;
+    color: $gray-600;
+    border-color: transparent;
+    &:hover:not(:disabled) { background: $gray-100; color: $black; }
+  }
+
+  &.danger {
+    background: $error;
+    color: $white;
+    border-color: $error;
+    &:hover:not(:disabled) { background: color-mix(in srgb, $error 85%, black); }
+  }
+
+  &.sm { padding: $sp-2 $sp-3; font-size: $text-xs; }
+  &.lg { padding: $sp-4 $sp-6; font-size: $text-base; }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

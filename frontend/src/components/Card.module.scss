@@ -1,0 +1,9 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.card {
+  @include card;
+  &.sm { padding: $sp-4; }
+  &.md { padding: $sp-6; }
+  &.lg { padding: $sp-8; }
+}

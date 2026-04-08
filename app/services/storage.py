@@ -92,8 +92,10 @@ class LocalStorageManager(IStorageManager):
                         async with aiofiles.open(path, "wb") as f:
                             await f.write(await r.read())
                         return fname
-        except Exception:
-            pass
+                    else:
+                        log.warning(f"Image download failed (HTTP {r.status}): {img_url}")
+        except Exception as exc:
+            log.warning(f"Image download error: {exc} — {img_url}")
         return ""
 
     async def save_json(self, filename: str, data: dict) -> None:
@@ -258,6 +260,10 @@ class LocalStorageManager(IStorageManager):
             "",
         ]
 
+        # ── Prompts (English only) ────────────────────────────
+        if not is_bn and bundle is not None:
+            lines += _render_prompts(bundle)
+
         return "\n".join(lines)
 
 
@@ -268,7 +274,7 @@ def _esc(text: str) -> str:
 
 def _render_prompts(bundle: PromptBundle) -> list:
     """Render bilingual prompt tables at the bottom of the EN blog file."""
-    bilingual = getattr(bundle, "_bilingual", {})
+    bilingual = bundle.bilingual
     if not any(bilingual.get(k) for k in ("sqa", "word", "industry")):
         return []
 

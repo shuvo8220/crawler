@@ -1,0 +1,81 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page { @include flex-col; gap: $sp-6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: $sp-6;
+  align-items: start;
+  @include max-md { grid-template-columns: 1fr; }
+}
+
+.form { @include flex-col; gap: $sp-5; }
+
+.tabs {
+  display: flex;
+  background: $gray-100;
+  border-radius: $radius;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab {
+  flex: 1; padding: $sp-2 $sp-3;
+  font-size: $text-sm; font-weight: $weight-medium;
+  border: none; background: transparent;
+  border-radius: calc($radius - 2px);
+  cursor: pointer; color: $gray-500; transition: $transition;
+  &:hover { color: $black; }
+  &.tabActive { background: $white; color: $black; box-shadow: $shadow-sm; }
+}
+
+.wordRow { @include flex-col; gap: $sp-2; }
+.wordLabel { font-size: $text-sm; color: $gray-700; }
+
+.slider {
+  width: 100%;
+  accent-color: $black;
+  cursor: pointer;
+}
+
+// ── Result ────────────────────────────────────────────────────────
+.resultCol { @include flex-col; }
+
+.placeholder {
+  @include flex-col; @include flex-center;
+  gap: $sp-3; min-height: 300px;
+  border: 1.5px dashed $gray-200;
+  border-radius: $radius-lg;
+  color: $gray-400; font-size: $text-sm;
+}
+
+.placeholderIcon { font-size: 2.5rem; opacity: 0.3; }
+
+.resultWrap { @include flex-col; gap: $sp-4; }
+
+.resultMeta {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $sp-3;
+}
+
+.resultTitle { font-size: $text-base; font-weight: $weight-semi; color: $black; }
+
+.metaRight {
+  display: flex; align-items: center; gap: $sp-2;
+  font-size: $text-xs; color: $gray-400;
+}
+
+.summaryText {
+  font-size: $text-sm;
+  line-height: 1.8;
+  color: $black;
+  white-space: pre-wrap;
+  max-height: 60vh;
+  overflow-y: auto;
+  @include scrollbar;
+}
+
+.sourceTag { font-size: $text-xs; color: $gray-400; }

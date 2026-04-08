@@ -1,0 +1,144 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page { @include flex-col; gap: $sp-6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: $sp-6;
+  align-items: start;
+
+  @include max-md { grid-template-columns: 1fr; }
+}
+
+.formCol { @include flex-col; gap: $sp-4; }
+.form    { @include flex-col; gap: $sp-5; }
+
+// ── Tabs ──────────────────────────────────────────────────────────
+.tabs {
+  display: flex;
+  background: $gray-100;
+  border-radius: $radius;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab {
+  flex: 1;
+  padding: $sp-2 $sp-3;
+  font-size: $text-sm;
+  font-weight: $weight-medium;
+  border: none;
+  background: transparent;
+  border-radius: calc($radius - 2px);
+  cursor: pointer;
+  color: $gray-500;
+  transition: $transition;
+
+  &:hover { color: $black; }
+  &.tabActive { background: $white; color: $black; box-shadow: $shadow-sm; }
+}
+
+// ── Quick lang chips ──────────────────────────────────────────────
+.quickLangs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-2;
+}
+
+.quickLabel { font-size: $text-xs; color: $gray-400; font-weight: $weight-medium; }
+
+.langChip {
+  padding: 3px $sp-2;
+  font-size: $text-xs;
+  font-weight: $weight-semi;
+  font-family: $font-mono;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-sm;
+  background: $white;
+  color: $gray-600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { border-color: $black; color: $black; }
+  &.langChipActive { background: $black; color: $white; border-color: $black; }
+}
+
+// ── Result ────────────────────────────────────────────────────────
+.resultCol { @include flex-col; min-width: 0; }
+
+.placeholder {
+  @include flex-col;
+  @include flex-center;
+  gap: $sp-3;
+  min-height: 300px;
+  border: 1.5px dashed $gray-200;
+  border-radius: $radius-lg;
+  color: $gray-400;
+  font-size: $text-sm;
+}
+
+.placeholderIcon { font-size: 2.5rem; opacity: 0.3; }
+
+.resultWrap { @include flex-col; gap: $sp-4; }
+
+.resultMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-2;
+  font-size: $text-xs;
+  color: $gray-400;
+}
+
+.metaSep { color: $gray-300; }
+
+// ── Chunk tabs ────────────────────────────────────────────────────
+.chunkTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-1;
+}
+
+.chunkTab {
+  padding: $sp-1 $sp-3;
+  font-size: $text-xs;
+  font-weight: $weight-medium;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-full;
+  background: $white;
+  color: $gray-500;
+  cursor: pointer;
+  transition: $transition;
+  display: flex;
+  align-items: center;
+  gap: $sp-1;
+
+  &:hover { border-color: $black; color: $black; }
+  &.chunkTabActive { background: $black; color: $white; border-color: $black; }
+}
+
+.chunkId { font-family: $font-mono; opacity: 0.6; font-size: 0.65rem; }
+
+// ── Result text ───────────────────────────────────────────────────
+.resultText {
+  font-family: $font-sans;
+  font-size: $text-sm;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: $black;
+  max-height: 60vh;
+  overflow-y: auto;
+  @include scrollbar;
+}
+
+.resultFooter {
+  @include flex-between;
+  font-size: $text-xs;
+  color: $gray-400;
+  flex-wrap: wrap;
+  gap: $sp-2;
+}

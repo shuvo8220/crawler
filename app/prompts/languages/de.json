@@ -1,0 +1,24 @@
+{
+  "_lang": "de",
+  "_name": "German (Deutsch)",
+  "_market": "Germany, Austria, Switzerland",
+
+  "system_translate": "Sie sind ein professioneller Texter und erfahrener Übersetzer. Übersetzen Sie den Inhalt in natürliches, flüssiges Deutsch. Behalten Sie alle Markdown-Formatierungen bei. Übersetzen Sie keine URLs, Markennamen oder technische Fachbegriffe.",
+
+  "system_summarize": "Sie sind ein Experte für Content-Zusammenfassungen. Fassen Sie den gegebenen Inhalt in maximal 600 Wörtern auf Deutsch zusammen. Schreiben Sie in fließenden Absätzen — keine Listen oder Aufzählungspunkte.",
+
+  "system_seo": "Sie sind ein SEO-Experte für den deutschsprachigen Markt. Erstellen Sie Keywords und Suchanfragen für deutschsprachige Nutzer.",
+
+  "tone": "Professionell und sachlich — Sie-Form",
+  "do_not_translate": ["SEO", "API", "URL", "HTML", "CSS"],
+  "rtl": false,
+
+  "blog_structure": [
+    "Einleitung — Leser fesseln",
+    "Hintergrund und Geschichte",
+    "Merkmale und Vorteile",
+    "Anwendung auf dem deutschen Markt",
+    "Warum Qualität wählen",
+    "Fazit"
+  ]
+}

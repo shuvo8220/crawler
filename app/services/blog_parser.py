@@ -84,7 +84,7 @@ class PlaywrightBlogParser(IBlogParser):
                 const authorEl = el.querySelector(
                     '[class*="author"], [rel="author"], .byline, .meta-author'
                 );
-                const author = authorEl ? authorEl.innerText.trim() : 'Wayanadcraft Team';
+                const author = authorEl ? authorEl.innerText.trim() : '';
 
                 // ── Date ──────────────────────────────────────────────
                 const timeEl = el.querySelector('time, [class*="date"], [class*="time"]');
@@ -115,7 +115,7 @@ class PlaywrightBlogParser(IBlogParser):
                 title    = r.get("title", ""),
                 excerpt  = r.get("excerpt", ""),
                 cover_img= r.get("cover", ""),
-                author   = r.get("author", "Wayanadcraft Team"),
+                author   = r.get("author", "Unknown"),
                 date     = r.get("date", ""),
                 category = r.get("category", ""),
             ))

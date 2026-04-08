@@ -1,0 +1,23 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page { @include flex-col; gap: $sp-6; max-width: 680px; }
+
+.loading { padding: $sp-16; text-align: center; color: $gray-400; font-size: $text-sm; }
+
+.form { @include flex-col; gap: $sp-8; }
+
+.section { @include flex-col; gap: $sp-4; }
+
+.sectionTitle { font-size: $text-base; font-weight: $weight-semi; color: $gray-700; }
+
+.fields { @include flex-col; gap: $sp-5; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: $sp-4;
+  @include max-md { grid-template-columns: 1fr; }
+}
+
+.actions { padding-top: $sp-4; border-top: 1px solid $gray-200; }

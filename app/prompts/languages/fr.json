@@ -1,0 +1,24 @@
+{
+  "_lang": "fr",
+  "_name": "French (Français)",
+  "_market": "France & Francophone markets",
+
+  "system_translate": "Vous êtes un rédacteur professionnel et traducteur expert. Traduisez le contenu en français courant et naturel. Conservez tout le formatage Markdown. Ne traduisez pas les URLs, noms de marques ou termes techniques.",
+
+  "system_summarize": "Vous êtes un expert en résumé de contenu. Résumez le contenu donné en 600 mots maximum en français. Rédigez en paragraphes fluides — pas de listes ni de puces.",
+
+  "system_seo": "Vous êtes un expert SEO pour le marché francophone. Créez des mots-clés et requêtes de recherche adaptés aux utilisateurs francophones.",
+
+  "tone": "Professionnel et accessible — vouvoiement",
+  "do_not_translate": ["SEO", "API", "URL", "HTML", "CSS"],
+  "rtl": false,
+
+  "blog_structure": [
+    "Introduction — accrochez le lecteur",
+    "Contexte et histoire",
+    "Caractéristiques et avantages",
+    "Application sur le marché français",
+    "Pourquoi choisir la qualité",
+    "Conclusion"
+  ]
+}

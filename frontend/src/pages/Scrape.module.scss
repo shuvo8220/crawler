@@ -1,0 +1,119 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page { @include flex-col; gap: $sp-6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: $sp-6;
+  align-items: start;
+
+  @include max-md { grid-template-columns: 1fr; }
+}
+
+// ── Form ──────────────────────────────────────────────────────────
+.form { @include flex-col; gap: $sp-5; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: $sp-4;
+
+  @include max-md { grid-template-columns: 1fr; }
+}
+
+// ── Toggles ───────────────────────────────────────────────────────
+.toggleGroup { @include flex-col; gap: $sp-3; }
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  cursor: pointer;
+
+  input[type='checkbox'] { display: none; }
+
+  input:checked + .toggleTrack {
+    background: $black;
+    &::after { transform: translateX(18px); }
+  }
+}
+
+.toggleTrack {
+  width: 38px;
+  height: 20px;
+  background: $gray-200;
+  border-radius: $radius-full;
+  position: relative;
+  flex-shrink: 0;
+  transition: $transition;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: $white;
+    border-radius: 50%;
+    transition: $transition;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.toggleLabel { font-size: $text-sm; color: $gray-700; }
+
+// ── Jobs panel ────────────────────────────────────────────────────
+.jobsPanel { @include flex-col; gap: $sp-4; }
+
+.jobsHeader { @include flex-between; }
+
+.panelTitle { font-size: $text-base; font-weight: $weight-semi; color: $gray-700; }
+
+.empty {
+  padding: $sp-10 $sp-6;
+  text-align: center;
+  color: $gray-400;
+  font-size: $text-sm;
+  border: 1.5px dashed $gray-200;
+  border-radius: $radius-lg;
+}
+
+.jobCards { @include flex-col; gap: $sp-3; }
+
+.jobCard {
+  @include card;
+  padding: $sp-4;
+  @include flex-col;
+  gap: $sp-2;
+  transition: $transition;
+
+  &.jobRunning { border-color: $info; box-shadow: 0 0 0 3px rgba(30,64,175,0.06); }
+}
+
+.jobTop    { @include flex-between; gap: $sp-3; }
+.jobDomain { font-size: $text-sm; font-weight: $weight-semi; color: $black; @include truncate; flex: 1; }
+
+.jobMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  font-size: $text-xs;
+  color: $gray-400;
+}
+
+.jobError {
+  font-size: $text-xs;
+  color: $error;
+  background: $error-bg;
+  padding: $sp-2 $sp-3;
+  border-radius: $radius-sm;
+  line-height: 1.5;
+}
+
+.jobId {
+  @include flex-between;
+  font-size: $text-xs;
+  color: $gray-300;
+  font-family: $font-mono;
+}

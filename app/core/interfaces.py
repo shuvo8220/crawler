@@ -64,6 +64,8 @@ class PromptBundle:
     sqa_prompts:      List[str] = field(default_factory=list)
     word_prompts:     List[str] = field(default_factory=list)
     industry_prompts: List[str] = field(default_factory=list)
+    # Bilingual data: {"sqa": [...], "word": [...], "industry": [...]}
+    bilingual:        dict      = field(default_factory=dict)
 
 
 @dataclass
@@ -118,7 +120,7 @@ class IBlogTranslator(ABC):
 
 
 class ISummarizer(ABC):
-    """Summarize text into ≤500 words."""
+    """Summarize text into ≤600 words."""
     @abstractmethod
     async def summarize(self, title: str, text: str) -> str: ...
 

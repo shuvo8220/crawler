@@ -1,0 +1,104 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page { @include flex-col; gap: $sp-8; }
+
+// ── Status bar ────────────────────────────────────────────────────
+.statusBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $sp-3;
+  font-size: $text-sm;
+  color: $gray-500;
+}
+
+.statusItem { display: flex; align-items: center; gap: $sp-2; }
+
+.statusDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: $gray-300;
+  &[data-ok='true'] { background: $success; }
+}
+
+.sep { color: $gray-300; }
+.model { font-family: $font-mono; font-size: $text-xs; color: $gray-400; }
+
+// ── Stats grid ────────────────────────────────────────────────────
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $sp-4;
+
+  @include max-md { grid-template-columns: repeat(2, 1fr); gap: $sp-3; }
+}
+
+.statCard {
+  @include card;
+  @include flex-col;
+  align-items: flex-start;
+  gap: $sp-2;
+  padding: $sp-5;
+  transition: $transition;
+  cursor: pointer;
+
+  &:hover { box-shadow: $shadow-md; transform: translateY(-1px); }
+}
+
+.statIcon  { font-size: $text-xl; color: $gray-400; }
+.statValue { font-size: $text-3xl; font-weight: $weight-bold; color: $black; line-height: 1; }
+.statLabel { font-size: $text-xs; color: $gray-500; font-weight: $weight-medium; text-transform: uppercase; letter-spacing: 0.05em; }
+
+// ── Section ───────────────────────────────────────────────────────
+.section { @include flex-col; gap: $sp-4; }
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: $weight-semi;
+  color: $gray-700;
+}
+
+// ── Actions grid ──────────────────────────────────────────────────
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $sp-4;
+
+  @include max-md { grid-template-columns: 1fr; gap: $sp-3; }
+}
+
+.actionCard {
+  @include card;
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-4;
+  padding: $sp-5;
+  transition: $transition;
+
+  &:hover { box-shadow: $shadow-md; transform: translateY(-1px); }
+}
+
+.actionIcon  { font-size: $text-2xl; color: $black; flex-shrink: 0; margin-top: 2px; }
+.actionTitle { font-size: $text-sm; font-weight: $weight-semi; color: $black; margin-bottom: $sp-1; }
+.actionDesc  { font-size: $text-xs; color: $gray-500; line-height: 1.5; }
+
+// ── Job list ──────────────────────────────────────────────────────
+.jobList { @include flex-col; }
+
+.jobRow {
+  @include flex-between;
+  padding: $sp-3 $sp-4;
+  border-bottom: 1px solid $gray-100;
+  gap: $sp-4;
+
+  &:last-child { border-bottom: none; }
+
+  @include max-md { flex-direction: column; align-items: flex-start; gap: $sp-2; }
+}
+
+.jobInfo { @include flex-col; gap: 2px; min-width: 0; }
+.jobDomain { font-size: $text-sm; font-weight: $weight-medium; color: $black; @include truncate; }
+.jobMeta   { font-size: $text-xs; color: $gray-400; }
+.jobRight  { display: flex; align-items: center; gap: $sp-3; flex-shrink: 0; }
+.jobDur    { font-size: $text-xs; color: $gray-400; font-family: $font-mono; }
